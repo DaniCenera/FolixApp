@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Folixapp Preview</title>
+    <style>
+      :root {
+        --azul: #005eb8;
+        --amarillo: #ffd100;
+        --monte: #2e7d32;
+        --cantabrico: #0f4c5c;
+        --crema: #f7f5ef;
+        --pizarra: #2b2b2b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--crema);
+        color: var(--pizarra);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px clamp(18px, 4vw, 56px);
+        background: rgba(247, 245, 239, 0.92);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+      }
+      .brand { display: flex; gap: 12px; align-items: center; font-weight: 950; color: var(--azul); font-size: 22px; }
+      .logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 17px; background: var(--azul); color: white; }
+      nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+      nav a {
+        text-decoration: none;
+        color: var(--cantabrico);
+        background: white;
+        border-radius: 999px;
+        padding: 10px 15px;
+        font-size: 14px;
+        font-weight: 850;
+      }
+      .hero {
+        min-height: 76vh;
+        display: grid;
+        align-items: center;
+        padding: clamp(34px, 8vw, 86px) clamp(18px, 4vw, 56px);
+        position: relative;
+        background:
+          linear-gradient(90deg, rgba(15, 76, 92, 0.92), rgba(0, 94, 184, 0.66), rgba(43, 43, 43, 0.2)),
+          url("./public/assets/folixapp-hero.png") center / cover;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -10% -130px -10%;
+        height: 220px;
+        border-radius: 50% 50% 0 0;
+        background: radial-gradient(100% 90% at 50% 0%, rgba(247, 245, 239, 0.95), rgba(247, 245, 239, 0.2) 60%, transparent 72%);
+      }
+      .hero-content { position: relative; z-index: 1; max-width: 820px; color: white; }
+      .claim {
+        display: inline-flex;
+        border-radius: 999px;
+        padding: 10px 16px;
+        background: var(--amarillo);
+        color: var(--pizarra);
+        font-weight: 950;
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0; font-size: clamp(48px, 9vw, 92px); line-height: 0.98; letter-spacing: 0; }
+      .hero p { max-width: 670px; font-size: 19px; line-height: 1.6; color: rgba(255, 255, 255, 0.9); font-weight: 600; }
+      .search {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        max-width: 760px;
+        padding: 12px;
+        border-radius: 32px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 20px 45px rgba(15, 76, 92, 0.18);
+      }
+      .search input {
+        min-height: 56px;
+        border: 0;
+        outline: 0;
+        border-radius: 999px;
+        background: var(--crema);
+        padding: 0 22px;
+        font-size: 16px;
+        font-weight: 750;
+      }
+      button, .button {
+        border: 0;
+        border-radius: 999px;
+        background: var(--azul);
+        color: white;
+        padding: 0 24px;
+        font-weight: 950;
+        font-size: 15px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+      .chips span { border-radius: 999px; padding: 10px 14px; background: rgba(255, 255, 255, 0.92); color: var(--cantabrico); font-weight: 900; font-size: 14px; }
+      main { max-width: 1240px; margin: 0 auto; padding: 34px clamp(18px, 4vw, 32px) 80px; }
+      .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 28px 0 22px; }
+      .eyebrow { color: var(--azul); text-transform: uppercase; letter-spacing: .18em; font-size: 13px; font-weight: 950; margin: 0 0 8px; }
+      h2 { margin: 0; font-size: clamp(30px, 5vw, 44px); letter-spacing: 0; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .card {
+        background: white;
+        border-radius: 28px;
+        padding: 12px;
+        box-shadow: 0 20px 45px rgba(15, 76, 92, 0.12);
+        min-height: 100%;
+      }
+      .card img { width: 100%; height: 210px; object-fit: cover; border-radius: 22px; display: block; }
+      .card-body { padding: 18px 8px 8px; }
+      .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+      .tag { border-radius: 999px; background: rgba(46, 125, 50, .12); color: var(--monte); padding: 7px 11px; font-size: 12px; font-weight: 950; }
+      .tag.blue { background: rgba(0, 94, 184, .11); color: var(--azul); }
+      .card h3 { margin: 0 0 14px; font-size: 22px; }
+      .meta { display: grid; gap: 8px; color: rgba(43, 43, 43, .72); font-weight: 750; font-size: 14px; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+      .secondary { background: white; color: var(--cantabrico); border: 1px solid rgba(15, 76, 92, .15); min-height: 46px; }
+      .zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .zone {
+        background: white;
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 20px 45px rgba(15, 76, 92, .12);
+        border-top: 8px solid var(--amarillo);
+      }
+      .zone strong { display: block; color: var(--azul); font-size: 26px; margin-bottom: 10px; }
+      .zone p { color: rgba(43, 43, 43, .72); line-height: 1.55; margin: 0; }
+      @media (max-width: 860px) {
+        header { align-items: flex-start; flex-direction: column; gap: 12px; }
+        nav { justify-content: flex-start; }
+        .search { grid-template-columns: 1fr; }
+        button { min-height: 54px; }
+        .grid, .zones { grid-template-columns: 1fr; }
+        .hero { min-height: 74vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="logo">F</span> Folixapp</div>
+      <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Explorar</a>
+        <a href="#">Mapa</a>
+        <a href="#">Mis folixas</a>
+        <a href="#">Publicar evento</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="claim">Toda la folixa de Asturias en un solo sitio.</span>
+        <h1>¿Qué folixa hay hoy?</h1>
+        <p>Conciertos, fiestas de prau, mercados, teatro, cine y planes familiares para descubrir Asturias por fecha, zona o cercanía.</p>
+        <div class="search">
+          <input placeholder="Busca una folixa, concejo o categoría" />
+          <button>Explorar</button>
+        </div>
+        <div class="chips">
+          <span>Hoy</span><span>Este fin de semana</span><span>Gratis</span><span>Cerca de mí</span><span>Fiestes de prau</span><span>Conciertos</span>
+        </div>
+      </div>
+    </section>
+    <main>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Lo que suena estos días</p>
+          <h2>Eventos destacados</h2>
+        </div>
+        <a class="button" href="#">Ver todos</a>
+      </div>
+      <section class="grid">
+        <article class="card">
+          <img src="./public/assets/folixapp-hero.png" alt="" />
+          <div class="card-body">
+            <div class="tags"><span class="tag">Conciertos</span><span class="tag blue">Centro</span></div>
+            <h3>Noches de Cimavilla</h3>
+            <div class="meta"><span>Vie, 10 jul · 21:30</span><span>Gijón · Centro</span><span>Gratis · a 4 km</span></div>
+            <div class="actions"><button class="secondary">Guardar</button><button>Ver detalle</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./public/assets/folixapp-events.png" alt="" />
+          <div class="card-body">
+            <div class="tags"><span class="tag">Teatro</span><span class="tag blue">Centro</span></div>
+            <h3>Teatro de verano en el Campoamor</h3>
+            <div class="meta"><span>Dom, 12 jul · 20:00</span><span>Oviedo · Centro</span><span>Desde 12 EUR · a 28 km</span></div>
+            <div class="actions"><button class="secondary">Guardar</button><button>Ver detalle</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./public/assets/folixapp-hero.png" alt="" />
+          <div class="card-body">
+            <div class="tags"><span class="tag">Fiestes de prau</span><span class="tag blue">Oriente</span></div>
+            <h3>Fiesta de prau de San Roque</h3>
+            <div class="meta"><span>Dom, 19 jul · 18:00</span><span>Llanes · Oriente</span><span>Gratis · a 86 km</span></div>
+            <div class="actions"><button class="secondary">Guardar</button><button>Ver detalle</button></div>
+          </div>
+        </article>
+      </section>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Busca por mapa mental asturiano</p>
+          <h2>Por zonas</h2>
+        </div>
+      </div>
+      <section class="zones">
+        <div class="zone"><strong>Oriente</strong><p>Costa, villas marineras, romerías y naturaleza.</p></div>
+        <div class="zone"><strong>Centro</strong><p>Ciudades, cuencas, teatros, festivales y mercados.</p></div>
+        <div class="zone"><strong>Occidente</strong><p>Puertos, ferias gastronómicas, montaña y tradición.</p></div>
+      </section>
+    </main>
+  </body>
+</html>

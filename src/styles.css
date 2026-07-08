@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #2b2b2b;
+  background: #f7f5ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+@layer components {
+  .nav-link {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black text-cantabrico transition hover:bg-white hover:text-asturias;
+  }
+
+  .nav-link-active {
+    @apply bg-white text-asturias shadow-sm;
+  }
+
+  .icon-button {
+    @apply grid h-11 w-11 place-items-center rounded-full bg-white text-asturias shadow-sm;
+  }
+
+  .hero-section {
+    background-image: url("/assets/folixapp-hero.png");
+    @apply relative overflow-hidden bg-cantabrico bg-cover bg-center;
+  }
+
+  .hero-section::after {
+    content: "";
+    position: absolute;
+    inset: auto -10% -12rem -10%;
+    height: 18rem;
+    background:
+      radial-gradient(100% 90% at 50% 0%, rgba(247, 245, 239, 0.95), rgba(247, 245, 239, 0.2) 55%, transparent 70%),
+      repeating-radial-gradient(ellipse at center, rgba(255, 255, 255, 0.45) 0 2px, transparent 2px 20px);
+    border-radius: 50% 50% 0 0;
+    pointer-events: none;
+  }
+
+  .hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-r from-cantabrico/90 via-asturias/65 to-pizarra/25;
+  }
+
+  .section-wrap {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-heading {
+    @apply mb-6 mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between;
+  }
+
+  .section-heading h1,
+  .section-heading h2 {
+    @apply text-3xl font-black tracking-tight text-pizarra sm:text-4xl;
+  }
+
+  .eyebrow {
+    @apply mb-2 text-sm font-black uppercase tracking-[0.18em] text-asturias;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-asturias shadow-sm transition hover:bg-asturias hover:text-white;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .yellow-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-black transition;
+  }
+
+  .primary-button {
+    @apply bg-asturias text-white shadow-sm hover:bg-cantabrico;
+  }
+
+  .secondary-button {
+    @apply bg-white text-cantabrico ring-1 ring-cantabrico/10 hover:bg-cantabrico hover:text-white;
+  }
+
+  .secondary-button.saved {
+    @apply bg-monte text-white ring-monte;
+  }
+
+  .yellow-button {
+    @apply bg-bandera text-pizarra hover:bg-yellow-300;
+  }
+
+  .quick-chip {
+    @apply inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-black text-cantabrico shadow-sm transition hover:bg-bandera hover:text-pizarra;
+  }
+
+  .search-field {
+    @apply flex min-h-14 items-center gap-3 rounded-full px-4 text-cantabrico;
+  }
+
+  .search-field input {
+    @apply w-full bg-transparent text-base font-semibold text-pizarra outline-none placeholder:text-pizarra/45;
+  }
+
+  .event-card {
+    @apply flex min-h-full flex-col rounded-[1.7rem] bg-white p-3 shadow-soft transition hover:-translate-y-1;
+  }
+
+  .badge {
+    @apply inline-flex rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide shadow-sm;
+  }
+
+  .tag {
+    @apply inline-flex rounded-full bg-monte/10 px-3 py-1 text-xs font-black text-monte;
+  }
+
+  .tag-blue {
+    @apply bg-asturias/10 text-asturias;
+  }
+
+  .zone-card {
+    @apply relative overflow-hidden rounded-[1.7rem] bg-white p-6 shadow-soft transition hover:-translate-y-1;
+  }
+
+  .zone-card::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-2 bg-bandera;
+  }
+
+  .zone-card span {
+    @apply text-2xl font-black text-asturias;
+  }
+
+  .zone-card p {
+    @apply mb-8 mt-3 text-pizarra/70;
+  }
+
+  .zone-card svg {
+    @apply text-cantabrico;
+  }
+
+  .filter-panel {
+    @apply mb-8 grid gap-3 rounded-[2rem] bg-white p-4 shadow-soft sm:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .input,
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    @apply min-h-14 w-full rounded-2xl border border-cantabrico/10 bg-crema px-4 font-semibold text-pizarra outline-none transition focus:border-asturias focus:ring-4 focus:ring-asturias/10;
+  }
+
+  .count-pill {
+    @apply inline-flex w-fit items-center gap-2 rounded-full bg-bandera px-4 py-2 text-sm font-black text-pizarra;
+  }
+
+  .empty-state {
+    @apply rounded-[1.7rem] bg-white p-8 text-center text-lg font-bold text-pizarra/60 shadow-soft;
+  }
+
+  .detail-panel {
+    @apply relative rounded-[2rem] bg-white p-5 shadow-soft sm:p-7;
+  }
+
+  .detail-title {
+    @apply text-2xl font-black tracking-tight text-pizarra;
+  }
+
+  .map-placeholder {
+    background: linear-gradient(135deg, #0f4c5c, #005eb8);
+    @apply grid min-h-60 place-items-center rounded-[1.5rem] p-6 text-center text-white;
+  }
+
+  .map-placeholder span {
+    @apply mt-2 block text-xl font-black;
+  }
+
+  .map-placeholder small {
+    @apply mt-1 text-white/75;
+  }
+
+  .publish-form {
+    @apply grid gap-4 rounded-[2rem] bg-white p-4 shadow-soft sm:grid-cols-2 sm:p-6;
+  }
+
+  .form-field {
+    @apply grid gap-2 text-sm font-black uppercase tracking-wide text-cantabrico;
+  }
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+.folixapp-marker {
+  border-radius: 999px;
+  background: #ffd100;
+  border: 4px solid #005eb8;
+  box-shadow: 0 10px 25px rgba(15, 76, 92, 0.35);
+}
+
+.folixapp-marker span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: radial-gradient(circle, #ffffff 0 22%, transparent 24%);
+}
